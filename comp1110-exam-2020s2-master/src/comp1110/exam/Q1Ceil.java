@@ -1,0 +1,39 @@
+package comp1110.exam;
+
+/**
+ * COMP1110 Final Exam, Question 1.1
+ *
+ * 5 Marks
+ */
+public class Q1Ceil {
+    /**
+     * Given an array of integers and a special value ceil,
+     * return the largest value in the array that is less than
+     * ceil.
+     * If there is no value in the array that is less than
+     * ceil, return (ceil+1).
+     *
+     * @param in    An array of integers
+     * @param ceil a target value to search for in the array
+     * @return the largest value in the array that is smaller than ceil,
+     * or ceil+1 if there is no such value
+     */
+    public static int findLess(int[] in, int ceil) {
+        if (in == null || in.length == 0) { return ceil+1; }
+
+        int max = in[0];
+        for (int i: in) {
+            if (i < max) {
+                max = i;
+            }
+        }
+        if (max >= ceil) { return ceil+1; }
+
+        for (int i: in) {
+            if (i >= max && i < ceil) {
+                max = i;
+            }
+        }
+        return max;
+    }
+}
